@@ -1,0 +1,85 @@
+/* No Turning Back. Los colores salen de la propia escena 3D: el asfalto, la pintura, el cartel y la meta. */
+@font-face { font-family: "Luckiest Guy"; src: url(fuentes/luckiest-guy.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: Nunito; src: url(fuentes/nunito.woff2) format("woff2"); font-weight: 200 1000; font-display: swap; }
+
+:root {
+  --asfalto: #55667f;
+  --pintura: #fff;
+  --cartel: #0c2f9e;
+  --bombilla: #ffcf1f;
+  --meta: #1b2436;
+  --tinta: #16213d;
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; margin: 0; }
+html { background: var(--cartel); -webkit-text-size-adjust: 100%; }
+body { background: var(--asfalto); color: var(--pintura); font: 700 1.125rem/1.55 Nunito, ui-rounded, system-ui, sans-serif; }
+img { display: block; }
+a { color: inherit; text-underline-offset: .2em; text-decoration-thickness: .1em; }
+a:focus-visible { outline: 4px solid var(--bombilla); outline-offset: 4px; border-radius: 4px; }
+.oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.idioma { position: absolute; top: 1rem; right: 1rem; padding: .4rem .85rem; border-radius: .45rem; background: var(--cartel); font-weight: 900; text-decoration: none; }
+.idioma:hover { color: var(--bombilla); }
+
+/* La salida: la escena llena la pantalla y su carretera sigue en la pagina */
+.salida { position: relative; height: min(56.25vw, 96svh); overflow: hidden; }
+.salida img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 46%; -webkit-mask-image: linear-gradient(#000 86%, transparent); mask-image: linear-gradient(#000 86%, transparent); }
+/* El titular va pintado en el suelo, con la fuga de la pista */
+.pintado { position: absolute; inset: auto 0 0; height: 31%; perspective: 34vw; perspective-origin: 50% -70%; text-align: center; font: 400 11.4vw/.82 "Luckiest Guy", Nunito, sans-serif; text-transform: uppercase; }
+:lang(es) .pintado { font-size: 8.6vw; }
+.pintado span { display: block; position: absolute; inset: auto 0 6%; transform: rotateX(58deg); transform-origin: 50% 100%; opacity: .94; white-space: nowrap; }
+
+.carretera { padding: clamp(2rem, 5vw, 4.5rem) 1.25rem clamp(4rem, 8vw, 7rem); }
+.regla { max-width: 25ch; margin-inline: auto; text-align: center; text-wrap: balance; font-weight: 900; font-size: clamp(1.55rem, 3.4vw, 2.75rem); line-height: 1.2; }
+.regla + .regla { margin-top: .7em; }
+
+/* La parrilla: cada canal, en su cajon de salida */
+.parrilla { max-width: 56rem; margin: clamp(3.5rem, 7vw, 6rem) auto 0; }
+.parrilla h2 { font: 400 clamp(2rem, 4.6vw, 3.4rem)/1 "Luckiest Guy", Nunito, sans-serif; text-transform: uppercase; }
+.parrilla > p { max-width: 46ch; margin-top: .75rem; font-size: 1.25rem; }
+.cajones { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1.25rem, 5vw, 4rem); margin-top: 2.25rem; padding: 0; list-style: none; }
+.cajones li + li { margin-top: 4.5rem; }
+.cajones a { display: flex; align-items: center; gap: 1.25rem; padding: 2.1rem 1.9rem 1.5rem; text-decoration: none; background:
+  linear-gradient(var(--linea, var(--pintura)) 0 0) 0 0 / 100% 10px no-repeat,
+  linear-gradient(var(--linea, var(--pintura)) 0 0) 0 0 / 10px 100% no-repeat,
+  linear-gradient(var(--linea, var(--pintura)) 0 0) 100% 0 / 10px 100% no-repeat; }
+.cajones a:hover, .cajones a:focus-visible { --linea: var(--bombilla); }
+.cajones img { width: 7.5rem; height: 7.5rem; border-radius: 50%; flex: none; }
+.cajones b { display: block; font: 400 clamp(1.5rem, 2.7vw, 2.05rem)/1.1 "Luckiest Guy", Nunito, sans-serif; text-transform: uppercase; }
+/* en Nunito, la «l» y la «J» de @ElJmDev se juntan y parecen una U */
+.canal { font-family: system-ui, sans-serif; font-size: .95em; font-weight: 600; white-space: nowrap; }
+
+/* La meta: aqui se acaba la carretera */
+.meta { height: 72px; background: conic-gradient(#fff 25%, var(--meta) 0 50%, #fff 0 75%, var(--meta) 0) 50% 0 / 48px 48px; }
+.pie { background: var(--cartel); padding: clamp(2.5rem, 6vw, 4.5rem) max(1.25rem, 50% - 28rem); }
+.pie > * { max-width: 44rem; }
+.pie h2 { font: 400 clamp(1.5rem, 3vw, 2rem)/1.15 "Luckiest Guy", Nunito, sans-serif; text-transform: uppercase; }
+.pie p { margin-top: .9rem; }
+.pie a { color: var(--bombilla); font-weight: 900; }
+
+/* La politica de privacidad: texto largo, sin escena */
+.texto { background: #fff; color: var(--tinta); font-weight: 500; }
+.texto header { display: flex; justify-content: space-between; align-items: center; background: var(--cartel); color: #fff; padding: .8rem 1.25rem; }
+.texto .idioma { position: static; }
+.texto header a:first-child { font: 400 1.5rem/1.2 "Luckiest Guy", Nunito, sans-serif; text-transform: uppercase; text-decoration: none; }
+.texto .meta { height: 24px; background-size: 24px 24px; }
+.texto main { max-width: 42rem; margin-inline: auto; padding: clamp(2rem, 6vw, 4rem) 1.25rem 5rem; }
+.texto h1 { font: 400 clamp(2.2rem, 7vw, 3.4rem)/1 "Luckiest Guy", Nunito, sans-serif; text-transform: uppercase; color: var(--cartel); }
+.texto h2 { margin-top: 2.75rem; font-weight: 900; font-size: 1.6rem; line-height: 1.2; }
+.texto h3 { margin-top: 1.6rem; font-weight: 900; font-size: 1.15rem; line-height: 1.3; }
+.texto :is(p, ul) { margin-top: .8rem; }
+.texto ul { padding-left: 1.2rem; }
+.texto li + li { margin-top: .4rem; }
+.texto main a { color: var(--cartel); font-weight: 800; }
+
+@media (max-width: 700px) {
+  .salida { height: 104vw; }
+  .salida img { object-position: 50% 0; }
+  .pintado { height: 30%; font-size: 15.5vw; perspective: 60vw; }
+  :lang(es) .pintado { font-size: 11vw; }
+  .cajones { grid-template-columns: 1fr; gap: 2.25rem; }
+  .cajones li + li { margin-top: 0; }
+  .cajones a { padding: 1.8rem 1.5rem 1.1rem; }
+  .cajones img { width: 6rem; height: 6rem; }
+}
